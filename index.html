@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcus Thorpe | Elite Fitness Coaching | Tampa Bay</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #f5e6d3;
+            --accent: #d4af37;
+            --dark: #0d0d0d;
+            --text: #2c2c2c;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Lato', sans-serif; font-size: 16px; line-height: 1.6; color: var(--text); background: #faf8f3; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 700; }
+        h1 { font-size: 3rem; }
+        h2 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+        .btn { padding: 1rem 2rem; border: none; border-radius: 0; font-weight: 700; cursor: pointer; transition: all 0.2s; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.9rem; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--accent); color: var(--primary); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        
+        nav { position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.98); padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; z-index: 1000; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        nav .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+        nav a { color: var(--text); text-decoration: none; margin: 0 1rem; }
+        
+        .hero { margin-top: 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; padding: 3rem 2rem; background: linear-gradient(135deg, var(--secondary) 0%, #e8d5c4 100%); }
+        .hero-content { padding: 2rem; }
+        .location-badge { font-size: 0.75rem; letter-spacing: 0.1em; color: var(--primary); margin-bottom: 1.5rem; text-transform: uppercase; font-weight: 700; }
+        .hero h1 { margin-bottom: 1rem; }
+        .hero h1 .accent { color: var(--accent); font-style: italic; }
+        .hero-meta { display: flex; gap: 2rem; padding: 1.5rem 0; margin: 1.5rem 0; border-top: 1px solid rgba(0,0,0,0.1); border-bottom: 1px solid rgba(0,0,0,0.1); font-size: 0.95rem; }
+        .hero-ctas { display: flex; gap: 1.5rem; margin-top: 2rem; }
+        .hero-image { background: linear-gradient(135deg, #d4af37 0%, #b8956a 100%); border: 8px solid var(--primary); height: 500px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; }
+        
+        .trust-bar { background: var(--primary); color: white; padding: 1.5rem 2rem; display: flex; justify-content: center; gap: 2.5rem; font-size: 0.9rem; text-align: center; flex-wrap: wrap; }
+        
+        section { padding: 5rem 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+        section h2 { text-align: center; margin-bottom: 1rem; }
+        section > p.subtitle { text-align: center; color: #666; margin-bottom: 3rem; font-size: 1.1rem; }
+        
+        .fear-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem; }
+        .fear-card { background: white; border-left: 4px solid var(--accent); padding: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .fear-card h3 { color: var(--primary); margin-bottom: 1rem; font-size: 1.2rem; }
+        
+        .coach-bio { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; background: white; }
+        .coach-image { background: linear-gradient(135deg, #d4af37 0%, #b8956a 100%); height: 400px; display: flex; align-items: center; justify-content: center; color: white; }
+        .bio-content h2 { color: var(--primary); }
+        .bio-content .quote { font-style: italic; color: var(--accent); font-size: 1.1rem; margin: 1.5rem 0; padding: 1.5rem; border-left: 3px solid var(--accent); }
+        .credentials { margin-top: 1.5rem; }
+        .credential { display: flex; gap: 1rem; margin-bottom: 0.8rem; color: #666; }
+        .credential::before { content: "→"; color: var(--accent); font-weight: 700; }
+        
+        .program-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem; }
+        .program { background: var(--secondary); padding: 2rem; text-align: center; border-top: 4px solid var(--accent); }
+        .program h3 { color: var(--primary); margin-bottom: 1rem; }
+        .program-price { font-size: 1.3rem; color: var(--accent); font-weight: 700; margin: 1rem 0; }
+        
+        .transformation-section { background: var(--primary); color: white; text-align: center; }
+        .transformation-section h2 { color: white; margin-bottom: 2rem; }
+        .transformations { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem; }
+        .transform-card { background: rgba(255,255,255,0.1); padding: 1.5rem; }
+        .transform-image { background: linear-gradient(135deg, #d4af37 0%, #b8956a 100%); height: 250px; margin-bottom: 1.5rem; display: flex; align-items: flex-end; justify-content: center; color: white; font-size: 0.9rem; padding-bottom: 1rem; }
+        .transform-quote { font-style: italic; margin-top: 1rem; color: rgba(255,255,255,0.9); }
+        
+        .methodology { background: #f5f5f5; }
+        .methodology-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 2rem; }
+        .method-item { text-align: center; }
+        .method-item h3 { color: var(--accent); margin-bottom: 0.5rem; font-size: 1rem; }
+        .method-item p { font-size: 0.9rem; color: #666; }
+        
+        footer { background: var(--primary); color: white; padding: 2rem; text-align: center; font-size: 0.9rem; }
+        
+        @media (max-width: 768px) {
+            .hero { grid-template-columns: 1fr; }
+            .coach-bio { grid-template-columns: 1fr; }
+            .program-cards { grid-template-columns: 1fr; }
+            .transformations { grid-template-columns: 1fr; }
+            .methodology-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">MARCUS THORPE</div>
+        <div style="display: flex; gap: 2rem; align-items: center;">
+            <a href="#programs">Programs</a>
+            <a href="#transform">Transformations</a>
+            <a href="#contact" class="btn btn-primary">Get Started</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="location-badge">TAMPA BAY, FLORIDA</div>
+            <h1>Your Body's <span class="accent">Untapped Potential</span><br>Is Waiting</h1>
+            <div class="hero-meta">
+                <div>⭐ 4.8 · 150+ Transformations</div>
+                <div>Precision Coaching Since 2018</div>
+            </div>
+            <p style="margin-top: 1rem; color: #555;">Elite 1-on-1 coaching for serious athletes and professionals. Nutrition, programming, and accountability that actually works. No guessing. No BS.</p>
+            <div class="hero-ctas">
+                <button class="btn btn-primary">Book Free Consultation</button>
+                <button class="btn btn-outline">See Transformations</button>
+            </div>
+        </div>
+        <div class="hero-image">ATHLETE TRANSFORMATION HERO</div>
+    </section>
+
+    <div class="trust-bar">
+        <div>✓ 1-on-1 Custom Programming</div>
+        <div>✓ Daily Nutrition Coaching</div>
+        <div>✓ Accountability Check-ins</div>
+        <div>✓ Remote or In-Person</div>
+    </div>
+
+    <section>
+        <div class="container">
+            <h2>What's Really Stopping You?</h2>
+            <p class="subtitle">The barriers aren't physical. They're tactical.</p>
+            <div class="fear-cards">
+                <div class="fear-card">
+                    <h3>You've Tried Before</h3>
+                    <p>"Every plan fails after 3 weeks." Wrong tools, wrong person guiding you. This time is different because you have someone who knows your exact situation.</p>
+                </div>
+                <div class="fear-card">
+                    <h3>You Don't Know What to Do</h3>
+                    <p>You shouldn't have to be a scientist to get results. I tell you exactly what to eat, when to lift, how hard to push. You execute. Results follow.</p>
+                </div>
+                <div class="fear-card">
+                    <h3>You're Out of Time</h3>
+                    <p>Forget 60-minute gym sessions. Real transformation happens in 45 minutes, 4x/week with a plan that fits your life, not the other way around.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="coach-bio">
+        <div class="coach-image">MARCUS HEADSHOT / ACTION PHOTO</div>
+        <div class="container bio-content" style="max-width: 100%; padding: 0;">
+            <h2>Meet Marcus Thorpe</h2>
+            <p style="color: #666;">ISSA Certified, Precision Nutrition Level 2, 8 years competitive experience</p>
+            <p style="color: #666; margin-top: 1rem; line-height: 1.8;">Marcus isn't a typical "coach." He was a burned-out investment banker who transformed his own body in 18 months using elite tactics. Now he specializes in helping high-achievers—athletes, professionals, busy parents—who are serious about results but have zero time to waste.</p>
+            <div class="quote">
+                "Your excuses are real. But they're not barriers. They're just parameters I work within."
+            </div>
+            <div class="credentials">
+                <div class="credential">ISSA Certified Fitness Coach</div>
+                <div class="credential">Precision Nutrition Level 2</div>
+                <div class="credential">150+ Complete Transformations</div>
+                <div class="credential">Featured in Men's Fitness, Entrepreneur Magazine</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="programs">
+        <div class="container">
+            <h2>Coaching Programs</h2>
+            <p class="subtitle">Pick your level of commitment. Results scale proportionally.</p>
+            <div class="program-cards">
+                <div class="program">
+                    <h3>Accountability Partner</h3>
+                    <p style="color: #666; font-size: 0.9rem;">Weekly check-ins, biofeedback review, strategy sessions</p>
+                    <div class="program-price">$199/mo</div>
+                    <p style="color: #666; font-size: 0.85rem; margin-bottom: 1.5rem;">+ Your own plan</p>
+                    <button class="btn btn-primary" style="width: 100%;">Join</button>
+                </div>
+                <div class="program" style="border-top-color: var(--primary); box-shadow: 0 4px 16px rgba(0,0,0,0.15);">
+                    <h3 style="color: var(--accent);">⭐ Elite Coaching</h3>
+                    <p style="color: #666; font-size: 0.9rem;">Daily programming, nutrition plans, daily check-ins</p>
+                    <div class="program-price">$699/mo</div>
+                    <p style="color: #666; font-size: 0.85rem; margin-bottom: 1.5rem;">Most Popular</p>
+                    <button class="btn btn-primary" style="width: 100%;">Apply Now</button>
+                </div>
+                <div class="program">
+                    <h3>Legacy Program</h3>
+                    <p style="color: #666; font-size: 0.9rem;">Unlimited support, group workshops, lifetime access</p>
+                    <div class="program-price">$1,999</div>
+                    <p style="color: #666; font-size: 0.85rem; margin-bottom: 1.5rem;">One-time Investment</p>
+                    <button class="btn btn-primary" style="width: 100%;">Inquire</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="transform" class="transformation-section">
+        <div class="container">
+            <h2>Real People. Real Results. 90 Days.</h2>
+            <div class="transformations">
+                <div class="transform-card">
+                    <div class="transform-image">BEFORE/AFTER: 25 lbs lost, muscle gained</div>
+                    <p style="font-weight: 700;">JAMES C.</p>
+                    <p style="font-size: 0.9rem; color: rgba(255,255,255,0.8); margin-bottom: 0.5rem;">Investment Banker</p>
+                    <p class="transform-quote">"First time in 10 years I see my abs. Marcus made it feel easy, not painful."</p>
+                </div>
+                <div class="transform-card">
+                    <div class="transform-image">BEFORE/AFTER: 35 lbs muscle, body recomposition</div>
+                    <p style="font-weight: 700;">SARAH M.</p>
+                    <p style="font-size: 0.9rem; color: rgba(255,255,255,0.8); margin-bottom: 0.5rem;">Busy Parent</p>
+                    <p class="transform-quote">"Thought I was past my prime. This proved me wrong in 12 weeks."</p>
+                </div>
+                <div class="transform-card">
+                    <div class="transform-image">BEFORE/AFTER: Strength 3x, body fat drop</div>
+                    <p style="font-weight: 700;">DAVID K.</p>
+                    <p style="font-size: 0.9rem; color: rgba(255,255,255,0.8); margin-bottom: 0.5rem;">Attorney</p>
+                    <p class="transform-quote">"I went from feeling weak to feeling unstoppable."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="methodology">
+        <div class="container">
+            <h2 style="text-align: center;">The Thorpe Method</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 3rem;">Four pillars. Zero excuses.</p>
+            <div class="methodology-grid">
+                <div class="method-item">
+                    <h3>Assessment</h3>
+                    <p>Honest evaluation of where you are, not where you wish you were.</p>
+                </div>
+                <div class="method-item">
+                    <h3>Custom Plan</h3>
+                    <p>Tailored nutrition + training built for your life, not a template.</p>
+                </div>
+                <div class="method-item">
+                    <h3>Execution</h3>
+                    <p>Daily guidance, real-time adjustments, no guessing.</p>
+                </div>
+                <div class="method-item">
+                    <h3>Accountability</h3>
+                    <p>Weekly wins, measurable progress, relentless momentum.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: white; text-align: center;">
+        <div class="container">
+            <h2>Ready to Stop Wondering and Start Becoming?</h2>
+            <p style="color: #666; margin-top: 1rem; margin-bottom: 2rem;">Apply for a free 30-minute consultation. Limited spots available.</p>
+            <button class="btn btn-primary">Get Your Spot</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Marcus Thorpe Elite Coaching. Tampa Bay, Florida.</p>
+        <p style="margin-top: 0.5rem; opacity: 0.7;">Precision Nutrition Level 2 | ISSA Certified | 150+ Transformations</p>
+    </footer>
+</body>
+</html>
